@@ -1,0 +1,24 @@
+# Render 部署配置：Node Web Service
+# 连接 GitHub 仓库后，Render 会按本文件自动创建 Web Service。
+services:
+  - type: web
+    name: vcb-digibank
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # BankLookup 户名查询凭据：在 Render Dashboard → Environment 中填入真实值。
+      # 未配置时 /api/verify-beneficiary 等接口返回 503，前端走本地兜底解析。
+      - key: BANKLOOKUP_API_KEY
+        sync: false
+      - key: BANKLOOKUP_API_SECRET
+        sync: false
+      - key: BANKLOOKUP_SANDBOX
+        value: "1"
+      # 外部 VietQR Reader API 地址；本地/演示可留空，前端回退 jsQR。
+      - key: VIETQR_READER_BASE_URL
+        sync: false

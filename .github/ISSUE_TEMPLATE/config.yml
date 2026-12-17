@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全问题私密上报
+    url: https://github.com/ming9919-beep/VCB/security/advisories/new
+    about: 涉及可利用细节或真实凭据的问题，请走私密通道，不要开公开 Issue
+  - name: 线上站点
+    url: https://ming9919-beep.github.io/VCB/
+    about: 先确认问题在线上是否也能复现
+  - name: Actions 运行记录
+    url: https://github.com/ming9919-beep/VCB/actions
+    about: 构建失败、部署没更新时先看最近一次运行日志
+  - name: BankLookup 控制台
+    url: https://banklookup.net
+    about: 户名查询报 OUT_OF_CREDIT / IP_NOT_ALLOWED 时先查额度与 IP 白名单
